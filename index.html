@@ -333,6 +333,12 @@
           <div class="text-xs sm:text-sm text-[#6C5B7B] font-medium">מְקֻוְקָוִים 1–10</div>
         </button>
 
+        <button id="home-goto-add-btn" class="card-3d tactile-btn bg-white rounded-[1.8rem] p-4 sm:p-5 text-center border-4 border-[#FFE4B5] flex flex-col items-center gap-2">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-[#FFF6E0] flex items-center justify-center text-4xl sm:text-5xl shadow-inner">➕</div>
+          <div class="font-display text-lg sm:text-2xl font-bold text-[#D98218]">תַּרְגִּילֵי חִבּוּר</div>
+          <div class="text-xs sm:text-sm text-[#6C5B7B] font-medium">כַּמָּה זֶה 1 + 2?</div>
+        </button>
+
         <button data-goto="ready" class="card-3d tactile-btn bg-white rounded-[1.8rem] p-4 sm:p-5 text-center border-4 border-[#FFE6DC] flex flex-col items-center gap-2">
           <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-[#FFF2EC] flex items-center justify-center text-4xl sm:text-5xl shadow-inner">🎓</div>
           <div class="font-display text-lg sm:text-2xl font-bold text-[#DC6541]">מוּכָנִים לַגַּן וּלְכִתָּה א׳</div>
@@ -3601,6 +3607,7 @@
     document.getElementById('count-tab-lines').addEventListener('click', () => { playPop(); switchCountSubMode('lines'); });
     document.getElementById('lines-new-btn').addEventListener('click', () => { playPop(); initLinesRound(); });
     document.getElementById('count-tab-add').addEventListener('click', () => { playPop(); switchCountSubMode('add'); });
+    document.getElementById('home-goto-add-btn')?.addEventListener('click', () => { playPop(); goTo('count-drag'); switchCountSubMode('add'); });
     document.getElementById('add-new-btn').addEventListener('click', () => { playPop(); initAddRound(); });
     document.getElementById('add-speak-btn').addEventListener('click', () => { playPop(); speakAddEquation(); });
     document.getElementById('add-canvas-clear-btn').addEventListener('click', () => { playPop(); if (window.clearAddWriteCanvas) window.clearAddWriteCanvas(); });
