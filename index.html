@@ -652,11 +652,17 @@
             </div>
             <div class="relative flex-1 min-h-[140px] rounded-2xl bg-white border-2 border-dashed border-[#93C5FD] overflow-hidden">
               <canvas id="add-write-canvas" class="trace-canvas"></canvas>
+              <div id="add-write-done-badge" class="hidden absolute top-2 left-2 bg-[#38C9BA] text-white px-3 py-1 rounded-full font-display font-bold text-xs shadow animate-pop">⭐ כָּל הַכָּבוֹד!</div>
             </div>
           </div>
         </div>
 
-        <div id="add-feedback" class="hidden p-3 rounded-2xl text-center font-display font-bold text-lg"></div>
+        <div id="add-feedback" class="hidden p-4 rounded-3xl text-center font-display font-bold text-lg space-y-3">
+          <div id="add-feedback-text"></div>
+          <button id="add-next-inline-btn" class="hidden tactile-btn btn-mint px-7 py-3 rounded-2xl font-display font-bold text-xl mx-auto shadow-md">
+            🎉 תַּרְגִּיל הַבָּא ⬅
+          </button>
+        </div>
       </div>
     </section>
 
@@ -2947,7 +2953,60 @@
       const canvas = document.getElementById('add-write-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
+      const maskCanvas = document.createElement('canvas');
+      const maskCtx = maskCanvas.getContext('2d');
       let drawing = false, last = null;
+      let maskTotal = 1, hitSet = new Set(), writeDone = false;
+
+      function rebuildAddMask(w, h) {
+        maskCanvas.width = Math.max(1, Math.round(w));
+        maskCanvas.height = Math.max(1, Math.round(h));
+        maskCtx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
+        const fs = Math.min(h * 0.68, 92);
+        maskCtx.font = `700 ${fs}px Rubik, Fredoka, sans-serif`;
+        maskCtx.textAlign = 'center';
+        maskCtx.textBaseline = 'middle';
+        maskCtx.fillStyle = '#000';
+        maskCtx.fillText(String(addA + addB), w / 2, h * 0.48);
+        const data = maskCtx.getImageData(0, 0, maskCanvas.width, maskCanvas.height).data;
+        maskTotal = 0;
+        for (let y = 0; y < maskCanvas.height; y += 5) {
+          for (let x = 0; x < maskCanvas.width; x += 5) {
+            if (data[(y * maskCanvas.width + x) * 4 + 3] > 80) maskTotal++;
+          }
+        }
+        if (maskTotal < 1) maskTotal = 1;
+      }
+
+      function checkAddStroke(x, y) {
+        if (writeDone || maskCanvas.width < 10) return;
+        const radius = 14;
+        const sx = Math.max(0, Math.floor(x - radius));
+        const sy = Math.max(0, Math.floor(y - radius));
+        const bw = Math.min(maskCanvas.width - sx, radius * 2);
+        const bh = Math.min(maskCanvas.height - sy, radius * 2);
+        if (bw <= 0 || bh <= 0) return;
+        const data = maskCtx.getImageData(sx, sy, bw, bh).data;
+        for (let py = 0; py < bh; py += 5) {
+          const gy = Math.round((sy + py) / 5) * 5;
+          for (let px = 0; px < bw; px += 5) {
+            if (data[(py * bw + px) * 4 + 3] > 80) {
+              const gx = Math.round((sx + px) / 5) * 5;
+              hitSet.add(`${gx},${gy}`);
+            }
+          }
+        }
+        if (hitSet.size >= maskTotal * 0.72) {
+          writeDone = true;
+          const badge = document.getElementById('add-write-done-badge');
+          if (badge) badge.classList.remove('hidden');
+          const sum = addA + addB;
+          recordAttempt('trace_numbers', String(sum), true);
+          celebrate(`כָּל הַכָּבוֹד! כָּתַבְתְּ ${sum}!`);
+          const nextBtn = document.getElementById('add-next-inline-btn');
+          if (nextBtn) nextBtn.classList.remove('hidden');
+        }
+      }
 
       function resizeAdd() {
         const r = canvas.parentElement.getBoundingClientRect();
@@ -2956,6 +3015,7 @@
         canvas.width = r.width * dpr;
         canvas.height = r.height * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        rebuildAddMask(r.width, r.height);
         drawAddGuide();
       }
       window.resizeAddWriteCanvas = resizeAdd;
@@ -2963,8 +3023,8 @@
       window.drawAddGuide = () => {
         const r = canvas.parentElement.getBoundingClientRect();
         if (r.width < 10) return;
+        rebuildAddMask(r.width, r.height);
         ctx.clearRect(0, 0, r.width, r.height);
-        // Subtle dashed writing guide line
         ctx.save();
         ctx.strokeStyle = 'rgba(85, 168, 245, 0.25)';
         ctx.lineWidth = 2;
@@ -2973,7 +3033,7 @@
         ctx.moveTo(12, r.height * 0.78);
         ctx.lineTo(r.width - 12, r.height * 0.78);
         ctx.stroke();
-        // Faint dotted target number ONLY after she solved or as a light guide
+        // Show dotted target number when solved so Lian can trace it for a bonus star!
         if (addSolved) {
           ctx.font = `700 ${Math.min(r.height * 0.68, 92)}px Rubik, Fredoka, sans-serif`;
           ctx.textAlign = 'center';
@@ -2989,6 +3049,10 @@
       };
 
       window.clearAddWriteCanvas = () => {
+        hitSet.clear();
+        writeDone = false;
+        const badge = document.getElementById('add-write-done-badge');
+        if (badge) badge.classList.add('hidden');
         window.drawAddGuide();
       };
 
@@ -3011,6 +3075,7 @@
           ctx.moveTo(last.x, last.y);
           ctx.lineTo(last.x + 0.1, last.y + 0.1);
           ctx.stroke();
+          checkAddStroke(last.x, last.y);
         });
         canvas.addEventListener('pointermove', (e) => {
           if (!drawing) return;
@@ -3021,11 +3086,16 @@
           ctx.lineTo(p.x, p.y);
           ctx.stroke();
           last = p;
+          checkAddStroke(p.x, p.y);
         });
         const stop = () => { drawing = false; last = null; };
         canvas.addEventListener('pointerup', stop);
         canvas.addEventListener('pointercancel', stop);
       }
+      hitSet.clear();
+      writeDone = false;
+      const badge = document.getElementById('add-write-done-badge');
+      if (badge) badge.classList.add('hidden');
       resizeAdd();
     }
 
@@ -3103,19 +3173,33 @@
           const fb = document.getElementById('add-feedback');
           const sum = addA + addB;
           fb.classList.remove('hidden', 'bg-[#E8FBF8]', 'text-[#15786E]', 'bg-[#FFF4DC]', 'text-[#B86E00]');
+          const fbText = document.getElementById('add-feedback-text');
+          const nextBtn = document.getElementById('add-next-inline-btn');
           if (picked === sum) {
+            if (addSolved) return;
             addSolved = true;
+            btn.className = 'add-ans-btn tactile-btn h-12 rounded-2xl font-display text-2xl font-bold bg-[#38C9BA] text-white border-b-4 border-[#22A295] animate-pop';
             const slot = document.getElementById('add-answer-slot');
             slot.textContent = String(sum);
             slot.className = 'w-16 h-16 rounded-2xl bg-[#E8FBF8] border-4 border-[#38C9BA] flex items-center justify-center font-display text-4xl font-bold text-[#15786E] animate-pop';
-            fb.classList.add('bg-[#E8FBF8]', 'text-[#15786E]');
-            fb.textContent = displayText(`⭐ בּוּל! ${addA} וְעוֹד ${addB} שָׁוֶה ${sum}! עַכְשָׁו כִּתְבִי ${sum} בָּרִבּוּעַ שֶׁלְּיַד!`);
+            fb.classList.add('bg-[#E8FBF8]', 'text-[#15786E]', 'border-2', 'border-[#38C9BA]');
+            if (fbText) fbText.textContent = displayText(`⭐ כָּל הַכָּבוֹד לִיאָן! ${addA} וְעוֹד ${addB} שָׁוֶה ${sum}! עַכְשָׁו כִּתְבִי ${sum} בָּרִבּוּעַ אוֹ עִבְרִי לַתַּרְגִּיל הַבָּא!`);
+            if (nextBtn) nextBtn.classList.remove('hidden');
             recordAttempt('addition', `${addA}+${addB}=${sum}`, true);
-            celebrate(`יָפֶה מְאוֹד! ${addA} וְעוֹד ${addB} זֶה ${sum}!`);
+            celebrate(`כָּל הַכָּבוֹד! ${addA} וְעוֹד ${addB} זֶה ${sum}!`);
+            setTimeout(() => {
+              if (!playRecordedClip('phrase_bravo')) {
+                speak(`כל הכבוד ליאן! ${NUMBERS[addA - 1].plain} ועוד ${NUMBERS[addB - 1].plain} שווה ${NUMBERS[sum - 1].plain}!`, 0.90);
+              }
+            }, 350);
             if (window.drawAddGuide) window.drawAddGuide();
+            fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           } else {
+            btn.classList.add('bg-[#FFE8EC]', 'border-[#FF6F91]', 'animate-wiggle');
+            setTimeout(() => btn.classList.remove('bg-[#FFE8EC]', 'border-[#FF6F91]', 'animate-wiggle'), 550);
             fb.classList.add('bg-[#FFF4DC]', 'text-[#B86E00]');
-            fb.textContent = displayText('נַסִּי לַעֲבִיר אֶת כָּל הַפְּרִיטִים לַסַּלְסִלָּה וְלִסְפֹּר בְּיַחַד!');
+            if (fbText) fbText.textContent = displayText('נַסִּי לַעֲבִיר אֶת כָּל הַפְּרִיטִים לַסַּלְסִלָּה וְלִסְפֹּר בְּיַחַד!');
+            if (nextBtn) nextBtn.classList.add('hidden');
             recordAttempt('addition', `${addA}+${addB}`, false);
             playGentleOops();
           }
@@ -3609,6 +3693,7 @@
     document.getElementById('count-tab-add').addEventListener('click', () => { playPop(); switchCountSubMode('add'); });
     document.getElementById('home-goto-add-btn')?.addEventListener('click', () => { playPop(); goTo('count-drag'); switchCountSubMode('add'); });
     document.getElementById('add-new-btn').addEventListener('click', () => { playPop(); initAddRound(); });
+    document.getElementById('add-next-inline-btn')?.addEventListener('click', () => { playPop(); initAddRound(); });
     document.getElementById('add-speak-btn').addEventListener('click', () => { playPop(); speakAddEquation(); });
     document.getElementById('add-canvas-clear-btn').addEventListener('click', () => { playPop(); if (window.clearAddWriteCanvas) window.clearAddWriteCanvas(); });
 
