@@ -194,6 +194,48 @@
       font-family: 'Rubik', 'Fredoka', sans-serif;
       line-height: 1.35;
     }
+  
+    /* Night Potty Module */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 8px 0 #D98F00, 0 0 22px rgba(255, 209, 102, 0.55); }
+      50% { box-shadow: 0 8px 0 #D98F00, 0 0 42px rgba(255, 209, 102, 0.95); }
+    }
+    .night-btn-dry {
+      background: linear-gradient(135deg, #FFE066 0%, #FFB703 100%);
+      color: #3B2E45;
+      animation: glowPulse 2.4s ease-in-out infinite;
+    }
+    .night-dark-calm {
+      background: linear-gradient(165deg, #16183D 0%, #2B1F52 55%, #1D2A5C 100%) !important;
+      color: #FFF8E7 !important;
+      border-color: #564592 !important;
+    }
+    .night-story-glow {
+      background: linear-gradient(155deg, #FFF3C4 0%, #FFE6A7 55%, #FFF8E7 100%) !important;
+      border-color: #F6C445 !important;
+      box-shadow: 0 0 40px rgba(255, 214, 102, 0.65) !important;
+    }
+    .twinkle-star { animation: twinkle 2.2s ease-in-out infinite; }
+    .night-slot-dry {
+      background: linear-gradient(145deg, #FFF8D6, #FFE066);
+      border-color: #F5B400;
+    }
+    .night-slot-retry {
+      background: linear-gradient(145deg, #E8F4FF, #D6ECFF);
+      border-color: #7BB9F0;
+    }
+    .night-slot-empty {
+      background: #F6F2FF;
+      border-color: #E2DAFA;
+    }
+    .night-check-done {
+      background: linear-gradient(135deg, #E6FBF6, #C9F5EC) !important;
+      border-color: #38C9BA !important;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -344,7 +386,27 @@
           <div class="font-display text-lg sm:text-2xl font-bold text-[#DC6541]">מוּכָנִים לַגַּן וּלְכִתָּה א׳</div>
           <div class="text-xs sm:text-sm text-[#6C5B7B] font-medium">צְלִיל פּוֹתֵחַ וְזִכָּרוֹן</div>
         </button>
+
+        <button data-goto="english" class="card-3d tactile-btn bg-white rounded-[1.8rem] p-4 sm:p-5 text-center border-4 border-[#D5EEFF] flex flex-col items-center gap-2">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-[#EBF7FF] flex items-center justify-center text-4xl sm:text-5xl shadow-inner">🔤</div>
+          <div class="font-display text-lg sm:text-2xl font-bold text-[#1D78B8]">אַנְגְּלִית בְּכֵיף!</div>
+          <div class="text-xs sm:text-sm text-[#6C5B7B] font-medium">מִלִּים וּמִשְׁפָּטִים</div>
+        </button>
       </div>
+
+      <!-- Night Potty Training Module Entry Card -->
+      <button data-goto="night" class="w-full bg-gradient-to-l from-[#2A2356] via-[#3D2E73] to-[#23326A] rounded-[1.9rem] p-5 card-3d border-4 border-[#6B58B5] text-right flex items-center justify-between gap-4 tactile-btn relative overflow-hidden">
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-1.5 bg-white/15 text-[#FFE680] text-xs font-bold px-3 py-1 rounded-full mb-1.5">
+            <span>🌙</span><span>לַיְלָה שֶׁל גְּדוֹלִים</span>
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-1">הַלַּיְלָה שֶׁל לִיאָן ✨</h2>
+          <p class="text-sm text-[#DDD4FF] font-medium" id="home-night-summary">מַפַּת הַכּוֹכָבִים, טֶקֶס לַיְלָה וְסִפּוּר לִפְנֵי הַשֵּׁנָה</p>
+        </div>
+        <div class="text-5xl sm:text-6xl animate-float relative z-10 shrink-0">🌙</div>
+        <span class="absolute top-3 left-10 text-xl opacity-70 twinkle-star">⭐</span>
+        <span class="absolute bottom-3 left-24 text-sm opacity-60 twinkle-star" style="animation-delay:.7s">✨</span>
+      </button>
 
       <!-- Bottom Family & Pets Showcase + Sticker Album -->
       <div class="bg-white rounded-[1.8rem] p-4 sm:p-5 card-3d border-4 border-[#F5EEDB]">
@@ -868,6 +930,199 @@
 
 
     <!-- ==================== VIEW: VOICE RECORDER STUDIO ==================== -->
+    <!-- ==================== VIEW: NIGHT MODULE ==================== -->
+    <section id="view-night" class="hidden space-y-4">
+      <!-- Module Header -->
+      <div class="bg-gradient-to-l from-[#262052] via-[#3A2B6E] to-[#1F2E63] rounded-[2rem] p-4 sm:p-5 text-white card-3d border-4 border-[#6B58B5] flex items-center justify-between gap-3 relative overflow-hidden">
+        <div id="night-header-title" class="cursor-pointer select-none relative z-10">
+          <div class="flex items-center gap-2">
+            <span class="text-3xl">🌙</span>
+            <h1 class="font-display text-2xl sm:text-3xl font-bold text-[#FFE891]">הַלַּיְלָה שֶׁל לִיאָן</h1>
+          </div>
+          <p class="text-xs sm:text-sm text-[#DDD4FF] font-medium mt-0.5">הַכּוֹכָבִים שֶׁל לִיאָן • לַיְלָה שֶׁל גְּדוֹלִים</p>
+        </div>
+        <button id="night-parent-lock-btn" title="אזור הורים" class="relative z-10 tactile-btn w-11 h-11 rounded-2xl bg-white/15 hover:bg-white/25 border-2 border-white/25 flex items-center justify-center text-xl shrink-0">
+          🔒
+        </button>
+        <span class="absolute top-2 left-20 text-lg opacity-70 twinkle-star">✨</span>
+        <span class="absolute bottom-2 left-32 text-sm opacity-60 twinkle-star" style="animation-delay:.9s">⭐</span>
+      </div>
+
+      <!-- 3 Big Kid-Friendly Tabs -->
+      <div class="grid grid-cols-3 gap-2">
+        <button data-night-tab="map" class="night-tab-btn tactile-btn py-3 px-2 rounded-2xl font-display font-bold text-sm sm:text-base bg-[#3A2B6E] text-white border-2 border-[#6B58B5] shadow">
+          ⭐ מַפַּת כּוֹכָבִים
+        </button>
+        <button data-night-tab="ritual" class="night-tab-btn tactile-btn py-3 px-2 rounded-2xl font-display font-bold text-sm sm:text-base bg-white text-[#3B2E45] border-2 border-[#E2DAFA]">
+          🌙 טֶקֶס לַיְלָה
+        </button>
+        <button data-night-tab="story" class="night-tab-btn tactile-btn py-3 px-2 rounded-2xl font-display font-bold text-sm sm:text-base bg-white text-[#3B2E45] border-2 border-[#E2DAFA]">
+          📖 סִפּוּר לַיְלָה
+        </button>
+      </div>
+
+      <!-- TAB 1: STAR MAP -->
+      <div id="night-panel-map" class="space-y-4">
+        <!-- Milestone progress bar -->
+        <div class="bg-white rounded-[1.8rem] p-4 card-3d border-4 border-[#FFE8A3] space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="font-display font-bold text-lg text-[#3B2E45]" id="night-milestone-label">0 / 3 לֵילוֹת יְבֵשִׁים לְתֵבַת הָאוֹצָר!</div>
+            <div class="text-3xl">🎁</div>
+          </div>
+          <div class="w-full h-4 bg-[#FFF3D1] rounded-full overflow-hidden border border-[#F5D275]">
+            <div id="night-milestone-bar" class="h-full bg-gradient-to-l from-[#FFB703] to-[#FF7CA3] rounded-full transition-all duration-500" style="width:0%"></div>
+          </div>
+          <div class="flex items-center justify-between text-xs sm:text-sm font-semibold text-[#6C5B7B]">
+            <span id="night-total-dry-label">סַךְ הַכֹּל יָבֵשׁ: 0 ⭐</span>
+            <button id="night-grid-toggle-btn" class="text-[#5D46C4] underline">מַסְלוּל 14 יוֹם</button>
+          </div>
+        </div>
+
+        <!-- Morning Action Buttons -->
+        <div class="grid grid-cols-1 gap-3">
+          <button id="night-dry-btn" class="night-btn-dry tactile-btn w-full rounded-[2rem] py-5 px-6 font-display text-2xl sm:text-3xl font-extrabold flex items-center justify-center gap-3 border-4 border-white">
+            <span>🌟</span>
+            <span>קַמְתִּי יְבֵשָׁה!</span>
+          </button>
+          <button id="night-retry-btn" class="tactile-btn w-full bg-[#EAF5FF] hover:bg-[#DCEEFF] text-[#2F6EA3] rounded-[1.8rem] py-3.5 px-5 font-display text-lg sm:text-xl font-bold border-4 border-[#B8DCFA] flex items-center justify-center gap-2">
+            <span>💪</span>
+            <span>מַמְשִׁיכִים לְנַסּוֹת</span>
+          </button>
+        </div>
+
+        <!-- Gentle Feedback Banner -->
+        <div id="night-feedback-banner" class="hidden rounded-[1.8rem] p-4 text-center font-display text-lg sm:text-xl font-bold border-4 transition-all"></div>
+
+        <!-- Visual Star Trail Grid -->
+        <div class="bg-white rounded-[2rem] p-4 sm:p-5 card-3d border-4 border-[#E8E0FF]">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-[#3B2E45]">שְׁבִיל הַכּוֹכָבִים שֶׁל לִיאָן</h2>
+            <span class="text-xs font-bold text-[#6C5B7B] bg-[#F4F0FF] px-2.5 py-1 rounded-full" id="night-grid-badge">14 לֵילוֹת</span>
+          </div>
+          <div id="night-star-grid" class="grid grid-cols-7 gap-2 sm:gap-2.5"></div>
+          <div class="flex flex-wrap items-center justify-center gap-4 mt-3 text-xs font-bold text-[#6C5B7B]">
+            <span>⭐/🦄/💖 לַיְלָה יָבֵשׁ</span>
+            <span>☁️ מַמְשִׁיכִים לְנַסּוֹת</span>
+            <span>🌙 מְחַכֶּה לָךְ</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: BEDTIME RITUAL CHECK-LIST -->
+      <div id="night-panel-ritual" class="hidden space-y-4">
+        <div id="night-ritual-card" class="bg-white rounded-[2rem] p-5 card-3d border-4 border-[#E2DAFA] space-y-4 transition-all duration-500">
+          <div class="text-center">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold" id="night-ritual-title">טֶקֶס לִפְנֵי הַשֵּׁנָה 🌙</h2>
+            <p class="text-sm opacity-80 font-medium mt-1" id="night-ritual-sub">סַמְּנִי אֶת שְׁלֹשׁ הַמְּשִׂימוֹת לִפְנֵי שֶׁהוֹלְכִים לִישֹׁן!</p>
+          </div>
+
+          <div class="space-y-3" id="night-ritual-list"></div>
+
+          <div id="night-ritual-done" class="hidden text-center py-5 space-y-2 relative">
+            <div class="flex justify-center gap-4 text-3xl twinkle-star"><span>✨</span><span>🌙</span><span>⭐</span></div>
+            <div class="font-display text-3xl sm:text-4xl font-extrabold text-[#FFE891]">לַיְלָה טוֹב לִיאָן, אַלּוּפָה!</div>
+            <p class="text-base text-[#E2D9FF] font-medium">שֵׁנָה מְתוּקָה וַחֲלוֹמוֹת נְעִימִים 💜</p>
+            <button id="night-ritual-reset-btn" class="mt-3 tactile-btn bg-white/15 hover:bg-white/25 text-white px-5 py-2 rounded-2xl text-sm font-bold border border-white/25">אֶפֵּס טֶקֶס</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: INTERACTIVE BEDTIME STORY -->
+      <div id="night-panel-story" class="hidden space-y-4">
+        <div id="night-story-card" class="bg-white rounded-[2rem] p-5 sm:p-6 card-3d border-4 border-[#E2DAFA] space-y-4 transition-all duration-500">
+          <div class="flex items-center justify-between gap-2">
+            <span class="bg-[#EFE9FF] text-[#5D46C4] font-display font-bold text-xs sm:text-sm px-3 py-1 rounded-full" id="night-story-counter">עַמּוּד 1 / 5</span>
+            <button id="night-light-toggle-btn" class="tactile-btn bg-[#FFF3C4] text-[#7A5200] font-display font-bold text-xs sm:text-sm px-3.5 py-1.5 rounded-full border-2 border-[#F5C542] flex items-center gap-1.5">
+              <span>💡</span><span id="night-light-label">הַדְלִיקִי אוֹר לַיְלָה</span>
+            </button>
+          </div>
+
+          <div class="text-center space-y-3 py-3">
+            <div id="night-story-emoji" class="text-7xl sm:text-8xl animate-float">😴</div>
+            <h3 id="night-story-title" class="font-display text-2xl sm:text-3xl font-bold text-[#3B2E45]"></h3>
+            <p id="night-story-text" class="text-lg sm:text-xl leading-relaxed font-medium text-[#4A3B59] max-w-md mx-auto"></p>
+          </div>
+
+          <!-- Audio Playback + Mom Recording Hook -->
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <button id="night-story-play-btn" class="tactile-btn bg-[#5D46C4] text-white font-display font-bold px-5 py-2.5 rounded-2xl text-base flex items-center gap-2">
+              <span>🔊</span><span>הַשְׁמִיעִי עַמּוּד</span>
+            </button>
+            <button id="night-story-rec-btn" class="tactile-btn bg-[#FFE8F0] text-[#C93B6B] font-display font-bold px-4 py-2.5 rounded-2xl text-sm border-2 border-[#F8BDD0] flex items-center gap-1.5">
+              <span>🎙️</span><span id="night-story-rec-label">הַקְלָטַת אִמָּא</span>
+            </button>
+            <span id="night-story-rec-status" class="text-xs font-bold text-[#6C5B7B]"></span>
+          </div>
+
+          <!-- Navigation -->
+          <div class="flex items-center justify-between gap-3 pt-2">
+            <button id="night-story-prev-btn" class="tactile-btn bg-[#F4F0FF] text-[#3B2E45] font-display font-bold px-5 py-3 rounded-2xl text-base sm:text-lg flex-1">
+              ➡ הַקּוֹדֵם
+            </button>
+            <button id="night-story-next-btn" class="tactile-btn bg-[#38C9BA] text-white font-display font-bold px-5 py-3 rounded-2xl text-base sm:text-lg flex-1">
+              הַבָּא ⬅
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Treasure Chest Reward Modal -->
+    <div id="night-treasure-modal" class="hidden fixed inset-0 z-50 bg-[#1B1433]/75 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-gradient-to-b from-[#FFF9E2] to-white rounded-[2.2rem] p-6 sm:p-8 max-w-sm w-full text-center border-4 border-[#FFD166] card-3d space-y-4 animate-pop">
+        <div class="text-7xl animate-bounce">🎁</div>
+        <div class="inline-block bg-[#FFE066] text-[#3B2E45] font-display font-bold text-sm px-4 py-1 rounded-full">הַגַּעְתְּ לְאֶבֶן דֶּרֶךְ!</div>
+        <h3 class="font-display text-3xl font-extrabold text-[#3B2E45]">תֵּבַת אוֹצָר נִפְתְּחָה! ✨</h3>
+        <div class="bg-[#FFF4D1] rounded-2xl p-4 border-2 border-[#F5C542]">
+          <div class="text-xs font-bold text-[#8A6200] mb-1">הַפְּרָס שֶׁל לִיאָן:</div>
+          <div id="night-treasure-reward-text" class="font-display text-2xl font-bold text-[#D95D00]"></div>
+        </div>
+        <button id="night-treasure-close-btn" class="tactile-btn btn-mint w-full py-3.5 rounded-2xl font-display font-bold text-xl">
+          יֵשׁ! כָּל הַכָּבוֹד! 🌟
+        </button>
+      </div>
+    </div>
+
+    <!-- Night Parent Protected Area Modal -->
+    <div id="night-parent-modal" class="hidden fixed inset-0 z-50 bg-[#1B1433]/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+      <div class="bg-white rounded-[2rem] p-5 sm:p-6 max-w-lg w-full border-4 border-[#DDD2FF] card-3d space-y-4 my-auto max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-display text-2xl font-bold text-[#5D46C4]">🔒 אֵזוֹר הוֹרִים — הַלַּיְלָה שֶׁל לִיאָן</h3>
+          <button id="night-parent-close-btn" class="w-10 h-10 rounded-full bg-[#F4F0FF] text-[#3B2E45] font-bold text-lg">✕</button>
+        </div>
+
+        <!-- Rewards editor -->
+        <div class="bg-[#FFF8E6] rounded-2xl p-4 border-2 border-[#FFE08A] space-y-2.5">
+          <div class="font-display font-bold text-lg text-[#7A5200]">🎁 פְּרָסִים לְתֵבוֹת אוֹצָר (כָּל 3 לֵילוֹת יְבֵשִׁים)</div>
+          <div id="night-rewards-editor" class="space-y-2"></div>
+          <button id="night-save-rewards-btn" class="tactile-btn bg-[#FFB703] text-[#3B2E45] font-display font-bold px-4 py-2 rounded-xl text-sm">שְׁמֹר פְּרָסִים ✓</button>
+        </div>
+
+        <!-- Grid Size Toggle -->
+        <div class="flex items-center justify-between bg-[#F6F3FF] rounded-2xl p-3 border-2 border-[#E2DAFA]">
+          <span class="font-bold text-sm text-[#3B2E45]">אֹרֶךְ מַפַּת הַכּוֹכָבִים:</span>
+          <div class="flex gap-2">
+            <button id="night-size-14-btn" class="px-3 py-1 rounded-xl text-sm font-bold border-2">14 לֵילוֹת</button>
+            <button id="night-size-30-btn" class="px-3 py-1 rounded-xl text-sm font-bold border-2">30 לֵילוֹת</button>
+          </div>
+        </div>
+
+        <!-- History List -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="font-display font-bold text-lg text-[#3B2E45]">📅 הִיסְטוֹרְיָה וַעֲרִיכַת יָמִים</div>
+            <button id="night-add-past-day-btn" class="text-xs font-bold bg-[#EFE9FF] text-[#5D46C4] px-3 py-1 rounded-full">+ יוֹם</button>
+          </div>
+          <div id="night-history-list" class="space-y-2 max-h-56 overflow-y-auto"></div>
+        </div>
+
+        <!-- Danger zone -->
+        <div class="pt-2 border-t border-[#EEE8FF] flex justify-end">
+          <button id="night-reset-all-btn" class="text-xs font-bold text-[#C94B63] underline">אִפּוּס נְתוּנֵי הַלַּיְלָה בִּלְבַד</button>
+        </div>
+      </div>
+    </div>
+
     <section id="view-recorder" class="hidden space-y-4">
       <div class="bg-white rounded-[2rem] p-5 sm:p-6 card-3d border-4 border-[#FFE0E8]">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
@@ -898,6 +1153,107 @@
 
         <!-- Recording Cards Grid -->
         <div id="rec-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: ENGLISH (WORDS & SENTENCES) ==================== -->
+    <section id="view-english" class="hidden space-y-4">
+      <div class="bg-gradient-to-l from-[#E8F6FF] via-[#F2EEFF] to-[#FFF4F8] rounded-[1.8rem] p-4 sm:p-5 card-3d border-4 border-white flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#1D78B8]">אַנְגְּלִית בְּכֵיף! 🇬🇧✨</h2>
+          <p class="text-xs sm:text-sm text-[#5B4D6E] font-medium">לַחֲצִי עַל כָּל כַּרְטִיס כְּדֵי לִשְׁמֹעַ בְּאַנְגְּלִית — מִלִּים וּמִשְׁפָּטִים</p>
+        </div>
+        <button id="eng-hint-toggle" class="tactile-btn bg-white text-[#5D46C4] px-3.5 py-2 rounded-2xl font-bold text-xs sm:text-sm border-b-4 border-[#DDD3FA]">
+          👁️ הַגָּיָה בְּעִבְרִית: פָּעוּל
+        </button>
+      </div>
+
+      <!-- English Mode Tabs -->
+      <div class="grid grid-cols-3 gap-2 sm:gap-3 bg-white rounded-3xl p-2 sm:p-2.5 card-3d border-2 border-[#D5EEFF]">
+        <button data-eng-tab="learn" id="eng-tab-learn" class="tactile-btn py-2.5 px-2 rounded-2xl font-display font-bold text-xs sm:text-base transition-all bg-[#1D78B8] text-white border-b-4 border-[#135584]">
+          🃏 לוֹמְדִים מִלִּים
+        </button>
+        <button data-eng-tab="quiz" id="eng-tab-quiz" class="tactile-btn py-2.5 px-2 rounded-2xl font-display font-bold text-xs sm:text-base transition-all bg-[#F2F6FA] text-[#3B2E45] border-b-4 border-[#DCE6F0]">
+          🎧 מִשְׂחַק מִלִּים
+        </button>
+        <button data-eng-tab="sentences" id="eng-tab-sentences" class="tactile-btn py-2.5 px-2 rounded-2xl font-display font-bold text-xs sm:text-base transition-all bg-[#F2F6FA] text-[#3B2E45] border-b-4 border-[#DCE6F0]">
+          💬 מִשְׁפָּטִים
+        </button>
+      </div>
+
+      <!-- TAB 1: LEARN WORDS (FLASHCARDS) -->
+      <div id="eng-panel-learn" class="space-y-3">
+        <div class="flex flex-wrap gap-2 justify-center bg-white rounded-3xl p-3 card-3d border-2 border-[#E4F2FC]" id="eng-categories"></div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3" id="eng-cards-grid"></div>
+      </div>
+
+      <!-- TAB 2: WORD QUIZ -->
+      <div id="eng-panel-quiz" class="hidden bg-white rounded-[2rem] p-5 sm:p-7 card-3d border-4 border-[#D5EEFF] text-center space-y-5">
+        <div class="inline-flex items-center gap-2 text-sm sm:text-base font-bold text-[#1D78B8] bg-[#EBF7FF] px-4 py-1.5 rounded-full border border-[#CBE6FB]">
+          <span>🎧</span><span>שִׁמְעִי וּבַחֲרִי אֶת הַתְּמוּנָה הַמַּתְאִימָה!</span>
+        </div>
+
+        <div class="flex flex-col items-center gap-3">
+          <button id="eng-quiz-speak-btn" class="tactile-btn bg-gradient-to-b from-[#34A1EB] to-[#1D78B8] text-white px-7 py-4 rounded-3xl font-display font-bold text-2xl sm:text-3xl flex items-center gap-3 border-b-[6px] border-[#135584] shadow-md">
+            <span>🔊</span>
+            <span id="eng-quiz-word" dir="ltr" class="tracking-wide">Dog</span>
+          </button>
+          <div id="eng-quiz-hint" class="text-sm font-bold text-[#6C5B7B] bg-[#F6F2FF] px-4 py-1 rounded-full"></div>
+        </div>
+
+        <div id="eng-quiz-options" class="grid grid-cols-3 gap-3 sm:gap-4"></div>
+
+        <div id="eng-quiz-feedback" class="min-h-[28px] font-display font-bold text-lg text-[#1D998D]"></div>
+
+        <div class="flex justify-center">
+          <button id="eng-quiz-next-btn" class="tactile-btn btn-mint px-6 py-3 rounded-2xl font-display font-bold text-lg">
+            הַמִּלָּה הַבָּאָה ⬅
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 3: SENTENCES (LISTEN & BUILD) -->
+      <div id="eng-panel-sentences" class="hidden space-y-4">
+        <div class="flex justify-center gap-2">
+          <button id="eng-sent-sub-build" class="tactile-btn px-4 py-2 rounded-2xl font-display font-bold text-sm sm:text-base bg-[#6B57C9] text-white border-b-4 border-[#4A3A9C]">
+            🧩 מַרְכִּיבִים מִשְׁפָּט
+          </button>
+          <button id="eng-sent-sub-list" class="tactile-btn px-4 py-2 rounded-2xl font-display font-bold text-sm sm:text-base bg-white text-[#3B2E45] border-b-4 border-[#DDD6E6]">
+            📖 כָּל הַמִּשְׁפָּטִים
+          </button>
+        </div>
+
+        <!-- Sentence Builder -->
+        <div id="eng-sent-builder-box" class="bg-white rounded-[2rem] p-5 sm:p-7 card-3d border-4 border-[#EAE3FF] text-center space-y-4">
+          <div class="flex flex-col items-center gap-2">
+            <div id="eng-sent-emoji" class="text-5xl sm:text-6xl">💖</div>
+            <div id="eng-sent-he" class="font-display text-xl sm:text-2xl font-bold text-[#3B2E45]"></div>
+            <button id="eng-sent-speak-btn" class="tactile-btn bg-gradient-to-b from-[#8A74EE] to-[#6B57C9] text-white px-5 py-2.5 rounded-full font-display font-bold text-base sm:text-lg flex items-center gap-2 border-b-4 border-[#4A3A9C]">
+              <span>🔊</span><span>שִׁמְעִי אֶת הַמִּשְׁפָּט</span>
+            </button>
+            <div id="eng-sent-phonetic" class="text-xs sm:text-sm font-bold text-[#6C5B7B] bg-[#F6F2FF] px-3 py-1 rounded-full"></div>
+          </div>
+
+          <!-- LTR Answer Slots -->
+          <div id="eng-sent-slots" dir="ltr" class="flex flex-wrap justify-center gap-2.5 p-3 rounded-3xl bg-[#F4FAFF] border-2 border-dashed border-[#A8D8FA] min-h-[68px] items-center"></div>
+
+          <!-- LTR Word Bank -->
+          <div id="eng-sent-bank" dir="ltr" class="flex flex-wrap justify-center gap-2.5 p-3 rounded-3xl bg-[#FAF7FF] border-2 border-[#E4DBFA] min-h-[68px] items-center"></div>
+
+          <div id="eng-sent-feedback" class="min-h-[28px] font-display font-bold text-lg text-[#1D998D]"></div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button id="eng-sent-clear-btn" class="tactile-btn bg-[#F2EFF5] text-[#3B2E45] px-5 py-2.5 rounded-2xl font-bold border-b-4 border-[#DDD6E6]">
+              🧹 נַקֵּה
+            </button>
+            <button id="eng-sent-next-btn" class="tactile-btn btn-pink px-6 py-2.5 rounded-2xl font-display font-bold text-lg">
+              מִשְׁפָּט הַבָּא ⬅
+            </button>
+          </div>
+        </div>
+
+        <!-- All Sentences Reference List -->
+        <div id="eng-sent-list-box" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
       </div>
     </section>
 
@@ -1091,6 +1447,22 @@
       memoryFlipped: [],
       memoryLock: false,
       greetedOnce: false,
+      night: {
+        days: {},
+        checklist: { date: '', water: false, pee: false, pjs: false },
+        rewards: [
+          'לבחור את הסרט היום! 🎬',
+          'גלידה מיוחדת עם אמא! 🍦',
+          'סיפור נוסף לפני השינה! 📚',
+          'יציאה לפארק שאת בוחרת! 🎡',
+          'מדבקה נוצצת מיוחדת! 🦄'
+        ],
+        unlockedTreasures: 0,
+        gridSize: 14,
+        storyPage: 0,
+        nightLightOn: false,
+        tab: 'map',
+      },
       progress: {
         byActivity: {},
         byItem: {},
@@ -1104,6 +1476,16 @@
       if (typeof saved.stars === 'number') state.stars = saved.stars;
       if (typeof saved.showNiqqud === 'boolean') state.showNiqqud = saved.showNiqqud;
       if (saved.letterSpeakMode === 'sound' || saved.letterSpeakMode === 'name') state.letterSpeakMode = saved.letterSpeakMode;
+      if (saved.night && typeof saved.night === 'object') {
+        state.night = Object.assign({}, state.night, saved.night);
+        if (!state.night.days || typeof state.night.days !== 'object') state.night.days = {};
+        if (!Array.isArray(state.night.rewards) || !state.night.rewards.length) {
+          state.night.rewards = ['לבחור את הסרט היום! 🎬', 'גלידה מיוחדת עם אמא! 🍦', 'סיפור נוסף לפני השינה! 📚', 'יציאה לפארק שאת בוחרת! 🎡', 'מדבקה נוצצת מיוחדת! 🦄'];
+        }
+        if (!state.night.checklist || typeof state.night.checklist !== 'object') {
+          state.night.checklist = { date: '', water: false, pee: false, pjs: false };
+        }
+      }
       if (saved.progress && typeof saved.progress === 'object') {
         state.progress = {
           byActivity: saved.progress.byActivity || {},
@@ -1121,6 +1503,7 @@
           showNiqqud: state.showNiqqud,
           letterSpeakMode: state.letterSpeakMode,
           progress: state.progress,
+          night: state.night,
         }));
       } catch (e) {}
     }
@@ -1726,6 +2109,8 @@
       first_letter: 'צליל פותח',
       memory: 'משחק הזיכרון',
       pattern: 'דפוסים (מה בא אחרי)',
+      english_words: 'אנגלית — מילים',
+      english_sentences: 'אנגלית — משפטים',
     };
 
     const LEARNING_LEVELS = [
@@ -1880,7 +2265,7 @@
     }
 
     // ==================== NAVIGATION ====================
-    const VIEWS = ['home', 'match', 'build', 'trace-letters', 'count-drag', 'trace-numbers', 'ready', 'stickers', 'parents', 'recorder'];
+    const VIEWS = ['home', 'match', 'build', 'trace-letters', 'count-drag', 'trace-numbers', 'ready', 'english', 'stickers', 'parents', 'recorder', 'night'];
     function goTo(view) {
       state.view = view;
       VIEWS.forEach(v => {
@@ -1906,6 +2291,8 @@
       if (view === 'stickers') { renderStickers(); }
       if (view === 'parents') { renderParentsDashboard(); }
       if (view === 'recorder') { renderRecorderUI(); }
+      if (view === 'english') { renderEnglishModule(); }
+      if (view === 'night') { renderNightModule(); }
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -3750,6 +4137,874 @@
     document.getElementById('first-inst-speak').addEventListener('click', () => playInstruction('inst_first_letter', 'באיזו אות מתחילה המילה'));
     document.getElementById('memory-inst-speak').addEventListener('click', () => playInstruction('inst_memory', 'מצאי את הזוגות תמונה ומילה'));
     document.getElementById('pattern-inst-speak').addEventListener('click', () => playInstruction('inst_pattern', 'השלימי את השרשרת מה מגיע בסימן השאלה'));
+
+
+    // ==================== NIGHT POTTY MODULE ("הלילה של ליאן") ====================
+    const NIGHT_STICKERS = ['⭐', '🦄', '💖'];
+    const NIGHT_STORY_PAGES = [
+      {
+        key: 'night_story_0',
+        emoji: '🌙',
+        title: 'הַלַּיְלָה יָרַד עַל הַבַּיִת',
+        text: 'כְּשֶׁהַיָּרֵחַ עוֹלֶה וְהַכּוֹכָבִים נוֹצְצִים, לִיאָן הוֹלֶכֶת לִישֹׁן כְּמוֹ גְּדוֹלָה. לִפְנֵי הַשֵּׁנָה, הַגּוּף שֶׁלָּהּ שׁוֹלֵחַ חִיּוּךְ שֶׁל מְנוּחָה.'
+      },
+      {
+        key: 'night_story_1',
+        emoji: '💧',
+        title: 'הַשַּׁלְפּוּחִית הַמְּנַמְנֶמֶת',
+        text: 'בְּתוֹךְ הַבֶּטֶן שֶׁל לִיאָן גָּרָה שַׁלְפּוּחִית חֲמוּדָה וַחֲכָמָה. כְּשֶׁעוֹשִׂים פִּיפִּי פְּרֵדָה לִפְנֵי הַשֵּׁנָה, הִיא מְשַׂחֶקֶת פֶּהָק גָּדוֹל וְהוֹלֶכֶת לִישֹׁן גַּם!'
+      },
+      {
+        key: 'night_story_2',
+        emoji: '✨',
+        title: 'הַקֶּסֶם שֶׁל לִיאָן',
+        text: 'לְלִיאָן יֵשׁ קֶסֶם מְיֻחָד שֶׁל גְּדוֹלִים: הַמֹּחַ וְהַגּוּף מְדַבְּרִים זֶה עִם זֶה בַּלַּיְלָה, וְשׁוֹמְרִים עַל הַמִּטָּה יְבֵשָׁה וּנְעִימָה.'
+      },
+      {
+        key: 'night_story_3',
+        emoji: '☁️',
+        title: 'וְאִם הִגִּיעַ עָנָן קָטָן?',
+        text: 'גַּם אִם קָרָה פִּסְפּוּס קָטָן, הַכֹּל בְּסֵדֶר גָּמוּר! הַגּוּף שֶׁל לִיאָן לוֹמֵד וּמִתְחַזֵּק מִכָּל לַיְלָה, וּמָחָר נְנַסֶּה שׁוּב בְּחִיּוּךְ.'
+      },
+      {
+        key: 'night_story_4',
+        emoji: '🌟',
+        title: 'בֹּקֶר שֶׁל כּוֹכָבִים!',
+        text: 'בַּבֹּקֶר לִיאָן מִתְעוֹרֶרֶת גֵּאָה וּמְאֻשֶּׁרֶת, מַדְבִּיקָה כּוֹכָב נוֹצֵץ עַל הַמַּפָּה, וּמְקַבֶּלֶת חִבּוּק עֲנָק מֵאִמָּא וּמֵאַבָּא. לַיְלָה טוֹב, אַלּוּפָה!'
+      }
+    ];
+
+    function getNightTodayKey() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function getNightDryCount() {
+      return Object.values(state.night.days || {}).filter(v => v && v.status === 'dry').length;
+    }
+
+    function formatShortHeDate(key) {
+      const parts = key.split('-');
+      if (parts.length !== 3) return key;
+      return `${parseInt(parts[2], 10)}/${parseInt(parts[1], 10)}`;
+    }
+
+    function updateHomeNightSummary() {
+      const el = document.getElementById('home-night-summary');
+      if (!el) return;
+      const dry = getNightDryCount();
+      if (dry === 0) el.textContent = 'מַפַּת הַכּוֹכָבִים, טֶקֶס לַיְלָה וְסִפּוּר לִפְנֵי הַשֵּׁנָה';
+      else el.textContent = `${dry} לֵילוֹת יְבֵשִׁים בַּשְּׁבִיל ⭐ • לַחֲצִי לְמַפַּת הַכּוֹכָבִים`;
+    }
+
+    function switchNightTab(tab) {
+      state.night.tab = tab;
+      saveState();
+      ['map', 'ritual', 'story'].forEach(t => {
+        const panel = document.getElementById(`night-panel-${t}`);
+        if (panel) panel.classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.night-tab-btn').forEach(btn => {
+        const active = btn.dataset.nightTab === tab;
+        btn.classList.toggle('bg-[#3A2B6E]', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-[#6B58B5]', active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('text-[#3B2E45]', !active);
+        btn.classList.toggle('border-[#E2DAFA]', !active);
+      });
+      if (tab === 'map') renderNightMap();
+      if (tab === 'ritual') renderNightRitual();
+      if (tab === 'story') renderNightStory();
+    }
+
+    function renderNightModule() {
+      switchNightTab(state.night.tab || 'map');
+    }
+
+    function renderNightMap() {
+      const dryCount = getNightDryCount();
+      const rem = dryCount % 3;
+      const toNext = 3 - rem;
+      const pct = rem === 0 && dryCount > 0 ? 100 : Math.round((rem / 3) * 100);
+      const lbl = document.getElementById('night-milestone-label');
+      const bar = document.getElementById('night-milestone-bar');
+      const totalLbl = document.getElementById('night-total-dry-label');
+      const toggleBtn = document.getElementById('night-grid-toggle-btn');
+      const badge = document.getElementById('night-grid-badge');
+
+      if (lbl) {
+        if (rem === 0 && dryCount > 0) lbl.textContent = `כָּל הַכָּבוֹד! פָּתַחְתְּ תֵּבַת אוֹצָר! 🎉`;
+        else lbl.textContent = `${rem} / 3 לֵילוֹת יְבֵשִׁים (עוֹד ${toNext} לְתֵבַת הָאוֹצָר!)`;
+      }
+      if (bar) bar.style.width = `${pct}%`;
+      if (totalLbl) totalLbl.textContent = `סַךְ הַכֹּל יָבֵשׁ: ${dryCount} ⭐`;
+      const size = state.night.gridSize === 30 ? 30 : 14;
+      if (toggleBtn) toggleBtn.textContent = size === 14 ? 'שַׁנִּי לְ-30 לֵילוֹת' : 'שַׁנִּי לְ-14 לֵילוֹת';
+      if (badge) badge.textContent = `${size} לֵילוֹת`;
+
+      const grid = document.getElementById('night-star-grid');
+      if (!grid) return;
+      const sortedEntries = Object.entries(state.night.days || {})
+        .sort((a, b) => a[0].localeCompare(b[0]));
+
+      let cells = '';
+      for (let i = 0; i < size; i++) {
+        const entry = sortedEntries[i];
+        if (entry) {
+          const [dk, val] = entry;
+          if (val.status === 'dry') {
+            cells += `<div class="night-slot-dry rounded-2xl border-2 aspect-square flex flex-col items-center justify-center shadow-sm">
+              <span class="text-2xl sm:text-3xl leading-none">${val.sticker || '⭐'}</span>
+              <span class="text-[10px] font-bold text-[#8A6200] mt-0.5">${formatShortHeDate(dk)}</span>
+            </div>`;
+          } else {
+            cells += `<div class="night-slot-retry rounded-2xl border-2 aspect-square flex flex-col items-center justify-center shadow-sm">
+              <span class="text-2xl sm:text-3xl leading-none">☁️</span>
+              <span class="text-[10px] font-bold text-[#2F6EA3] mt-0.5">${formatShortHeDate(dk)}</span>
+            </div>`;
+          }
+        } else {
+          cells += `<div class="night-slot-empty rounded-2xl border-2 border-dashed aspect-square flex flex-col items-center justify-center opacity-70">
+            <span class="text-lg sm:text-xl leading-none">🌙</span>
+            <span class="text-[10px] font-bold text-[#8A7AA8] mt-0.5">${i + 1}</span>
+          </div>`;
+        }
+      }
+      grid.innerHTML = cells;
+      updateHomeNightSummary();
+    }
+
+    function showNightFeedback(text, type) {
+      const el = document.getElementById('night-feedback-banner');
+      if (!el) return;
+      el.classList.remove('hidden', 'bg-[#FFF5D1]', 'border-[#F5C542]', 'text-[#7A5200]', 'bg-[#EAF5FF]', 'border-[#8CC5F8]', 'text-[#245A8A]');
+      if (type === 'dry') el.classList.add('bg-[#FFF5D1]', 'border-[#F5C542]', 'text-[#7A5200]');
+      else el.classList.add('bg-[#EAF5FF]', 'border-[#8CC5F8]', 'text-[#245A8A]');
+      el.textContent = text;
+    }
+
+    function logNightStatus(status) {
+      const today = getNightTodayKey();
+      const prevDry = getNightDryCount();
+      const sticker = NIGHT_STICKERS[Math.floor(Math.random() * NIGHT_STICKERS.length)];
+      state.night.days[today] = {
+        status,
+        sticker: status === 'dry' ? sticker : '☁️',
+        ts: Date.now()
+      };
+      const newDry = getNightDryCount();
+      saveState();
+      renderNightMap();
+
+      if (status === 'dry') {
+        playPop();
+        celebrate('כָּל הַכָּבוֹד לִיאָן! קַמְתְּ יְבֵשָׁה!', 2);
+        showNightFeedback(`🌟 כָּל הַכָּבוֹד לִיאָן! קִבַּלְתְּ ${sticker} עַל הַשְּׁבִיל!`, 'dry');
+        const totalTreasuresNow = Math.floor(newDry / 3);
+        if (newDry > prevDry && totalTreasuresNow > (state.night.unlockedTreasures || 0)) {
+          state.night.unlockedTreasures = totalTreasuresNow;
+          saveState();
+          setTimeout(() => openTreasureModal(totalTreasuresNow), 650);
+        }
+      } else {
+        playPop();
+        showNightFeedback('הַגּוּף שֶׁלָּךְ לוֹמֵד, מָחָר נְנַסֶּה שׁוּב! 💙', 'retry');
+        if (state.soundOn) speak('הגוף שלך לומד, מחר ננסה שוב ליאן!');
+      }
+    }
+
+    function openTreasureModal(treasureIdx) {
+      const rewards = state.night.rewards || ['לבחור את הסרט היום! 🎬'];
+      const reward = rewards[(treasureIdx - 1) % rewards.length];
+      document.getElementById('night-treasure-reward-text').textContent = reward;
+      document.getElementById('night-treasure-modal').classList.remove('hidden');
+      if (state.soundOn) speak('וואו ליאן! פתחת תיבת אוצר!');
+    }
+
+    function renderNightRitual() {
+      const today = getNightTodayKey();
+      if (state.night.checklist.date !== today) {
+        state.night.checklist = { date: today, water: false, pee: false, pjs: false };
+        saveState();
+      }
+      const c = state.night.checklist;
+      const allDone = c.water && c.pee && c.pjs;
+      const card = document.getElementById('night-ritual-card');
+      const list = document.getElementById('night-ritual-list');
+      const doneBox = document.getElementById('night-ritual-done');
+      const title = document.getElementById('night-ritual-title');
+      const sub = document.getElementById('night-ritual-sub');
+
+      const tasks = [
+        { key: 'water', emoji: '💧', text: 'שְׁלוּק אַחֲרוֹן שֶׁל מַיִם' },
+        { key: 'pee', emoji: '🚽', text: 'פִּיפִּי פְּרֵדָה לִפְנֵי הַשֵּׁנָה' },
+        { key: 'pjs', emoji: '⭐', text: 'לָבַשְׁתִּי פִּיגָ׳מָה / תַּחְתּוֹנֵי לַיְלָה' },
+      ];
+
+      card.classList.toggle('night-dark-calm', allDone);
+      title.classList.toggle('text-[#FFE891]', allDone);
+      sub.classList.toggle('hidden', allDone);
+      doneBox.classList.toggle('hidden', !allDone);
+
+      list.innerHTML = tasks.map(t => {
+        const checked = !!c[t.key];
+        return `<button data-ritual-key="${t.key}" class="tactile-btn w-full rounded-[1.8rem] p-4 sm:p-5 border-4 flex items-center justify-between gap-3 text-right transition-all ${checked ? 'night-check-done text-[#1F5E57]' : 'bg-[#FAF8FF] border-[#E8E0FF] text-[#3B2E45]'}">
+          <div class="flex items-center gap-3.5">
+            <span class="text-4xl sm:text-5xl">${t.emoji}</span>
+            <span class="font-display text-xl sm:text-2xl font-bold">${t.text}</span>
+          </div>
+          <span class="w-11 h-11 rounded-2xl flex items-center justify-center text-2xl font-bold shrink-0 ${checked ? 'bg-[#38C9BA] text-white' : 'bg-white border-2 border-[#D8CEF5] text-transparent'}">✓</span>
+        </button>`;
+      }).join('');
+
+      list.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.ritualKey;
+          state.night.checklist[k] = !state.night.checklist[k];
+          saveState();
+          playPop();
+          renderNightRitual();
+          if (state.night.checklist.water && state.night.checklist.pee && state.night.checklist.pjs) {
+            celebrate('לַיְלָה טוֹב לִיאָן, אַלּוּפָה!', 1);
+          }
+        });
+      });
+    }
+
+    function renderNightStory() {
+      const idx = Math.max(0, Math.min(NIGHT_STORY_PAGES.length - 1, state.night.storyPage || 0));
+      state.night.storyPage = idx;
+      const pg = NIGHT_STORY_PAGES[idx];
+      const card = document.getElementById('night-story-card');
+      const lightOn = !!state.night.nightLightOn;
+
+      card.classList.toggle('night-story-glow', lightOn);
+      document.getElementById('night-light-label').textContent = lightOn ? 'כַּבִּי אוֹר לַיְלָה' : 'הַדְלִיקִי אוֹר לַיְלָה';
+      document.getElementById('night-story-counter').textContent = `עַמּוּד ${idx + 1} / ${NIGHT_STORY_PAGES.length}`;
+      document.getElementById('night-story-emoji').textContent = pg.emoji;
+      document.getElementById('night-story-title').textContent = pg.title;
+      document.getElementById('night-story-text').textContent = pg.text;
+
+      document.getElementById('night-story-prev-btn').disabled = idx === 0;
+      document.getElementById('night-story-prev-btn').classList.toggle('opacity-40', idx === 0);
+      document.getElementById('night-story-next-btn').disabled = idx === NIGHT_STORY_PAGES.length - 1;
+      document.getElementById('night-story-next-btn').classList.toggle('opacity-40', idx === NIGHT_STORY_PAGES.length - 1);
+
+      const recStatus = document.getElementById('night-story-rec-status');
+      if (recStatus) {
+        recStatus.textContent = (typeof recAudioCache !== 'undefined' && recAudioCache[pg.key]) ? '✓ מֻקְלָט' : '';
+      }
+    }
+
+    // Simple inline recorder hook for bedtime story pages using existing IndexedDB
+    let nightMediaRecorder = null;
+    let nightRecChunks = [];
+    async function toggleNightStoryRecord() {
+      const idx = state.night.storyPage || 0;
+      const pg = NIGHT_STORY_PAGES[idx];
+      const lbl = document.getElementById('night-story-rec-label');
+      const statusEl = document.getElementById('night-story-rec-status');
+
+      if (nightMediaRecorder && nightMediaRecorder.state === 'recording') {
+        nightMediaRecorder.stop();
+        lbl.textContent = 'הַקְלָטַת אִמָּא';
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        statusEl.textContent = 'אֵין מִיקְרוֹפוֹן';
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        nightRecChunks = [];
+        nightMediaRecorder = new MediaRecorder(stream);
+        nightMediaRecorder.ondataavailable = e => { if (e.data.size > 0) nightRecChunks.push(e.data); };
+        nightMediaRecorder.onstop = async () => {
+          stream.getTracks().forEach(t => t.stop());
+          const blob = new Blob(nightRecChunks, { type: nightMediaRecorder.mimeType || 'audio/webm' });
+          await saveRecordingBlob(pg.key, blob);
+          if (typeof loadAllRecordings === 'function') await loadAllRecordings();
+          statusEl.textContent = '✓ נִשְׁמַר!';
+        };
+        nightMediaRecorder.start();
+        lbl.textContent = '⏹ עֲצֹר הַקְלָטָה';
+        statusEl.textContent = 'מַקְלִיט...';
+      } catch (e) {
+        statusEl.textContent = 'לֹא אֻשְּׁרָה גִּישָׁה לַמִּיקְרוֹפוֹן';
+      }
+    }
+
+    // Protected Parent Modal
+    function openNightParentModal() {
+      renderNightParentModal();
+      document.getElementById('night-parent-modal').classList.remove('hidden');
+    }
+
+    function renderNightParentModal() {
+      const rewEd = document.getElementById('night-rewards-editor');
+      rewEd.innerHTML = (state.night.rewards || []).map((r, i) => `
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-[#8A6200] w-16 shrink-0">אבן דרך ${i + 1}:</span>
+          <input data-reward-idx="${i}" type="text" value="${String(r).replace(/"/g, '&quot;')}" class="flex-1 bg-white rounded-xl border-2 border-[#F5D275] px-3 py-1.5 text-sm font-medium text-[#3B2E45]" />
+        </div>
+      `).join('');
+
+      const s14 = document.getElementById('night-size-14-btn');
+      const s30 = document.getElementById('night-size-30-btn');
+      const is30 = state.night.gridSize === 30;
+      s14.className = `px-3 py-1 rounded-xl text-sm font-bold border-2 ${!is30 ? 'bg-[#5D46C4] text-white border-[#5D46C4]' : 'bg-white text-[#5D46C4] border-[#DDD2FF]'}`;
+      s30.className = `px-3 py-1 rounded-xl text-sm font-bold border-2 ${is30 ? 'bg-[#5D46C4] text-white border-[#5D46C4]' : 'bg-white text-[#5D46C4] border-[#DDD2FF]'}`;
+
+      const hist = document.getElementById('night-history-list');
+      const entries = Object.entries(state.night.days || {}).sort((a, b) => b[0].localeCompare(a[0]));
+      if (!entries.length) {
+        hist.innerHTML = '<div class="text-center text-sm text-[#6C5B7B] py-4">עדיין אין לילות רשומים.</div>';
+      } else {
+        hist.innerHTML = entries.map(([dk, val]) => `
+          <div class="flex items-center justify-between bg-[#FAF8FF] rounded-2xl p-2.5 border border-[#E6DFFF] gap-2">
+            <div>
+              <div class="font-bold text-sm text-[#3B2E45]">${formatShortHeDate(dk)} <span class="text-xs text-[#6C5B7B]">(${dk})</span></div>
+              <div class="text-xs font-semibold ${val.status === 'dry' ? 'text-[#248F7E]' : 'text-[#2F6EA3]'}">${val.status === 'dry' ? 'יבשה ' + (val.sticker || '⭐') : 'ממשיכים לנסות ☁️'}</div>
+            </div>
+            <div class="flex gap-1.5">
+              <button data-edit-day="${dk}" data-set-status="dry" class="px-2.5 py-1 rounded-lg bg-[#FFF3C4] text-[#7A5200] text-xs font-bold">יבש</button>
+              <button data-edit-day="${dk}" data-set-status="retry" class="px-2.5 py-1 rounded-lg bg-[#E8F4FF] text-[#2F6EA3] text-xs font-bold">ענן</button>
+              <button data-edit-day="${dk}" data-set-status="del" class="px-2.5 py-1 rounded-lg bg-[#FFE8EE] text-[#B83B5E] text-xs font-bold">מחק</button>
+            </div>
+          </div>
+        `).join('');
+        hist.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const dk = btn.dataset.editDay;
+            const act = btn.dataset.setStatus;
+            if (act === 'del') delete state.night.days[dk];
+            else state.night.days[dk] = { status: act, sticker: act === 'dry' ? '⭐' : '☁️', ts: Date.now() };
+            saveState();
+            renderNightParentModal();
+            renderNightMap();
+          });
+        });
+      }
+    }
+
+    // Wire Night Module Events
+    document.querySelectorAll('.night-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => { playPop(); switchNightTab(btn.dataset.nightTab); });
+    });
+    document.getElementById('night-dry-btn')?.addEventListener('click', () => logNightStatus('dry'));
+    document.getElementById('night-retry-btn')?.addEventListener('click', () => logNightStatus('retry'));
+    document.getElementById('night-grid-toggle-btn')?.addEventListener('click', () => {
+      state.night.gridSize = state.night.gridSize === 30 ? 14 : 30;
+      saveState();
+      renderNightMap();
+    });
+    document.getElementById('night-ritual-reset-btn')?.addEventListener('click', () => {
+      state.night.checklist = { date: getNightTodayKey(), water: false, pee: false, pjs: false };
+      saveState();
+      renderNightRitual();
+    });
+    document.getElementById('night-story-prev-btn')?.addEventListener('click', () => {
+      if (state.night.storyPage > 0) { state.night.storyPage--; saveState(); renderNightStory(); playPop(); }
+    });
+    document.getElementById('night-story-next-btn')?.addEventListener('click', () => {
+      if (state.night.storyPage < NIGHT_STORY_PAGES.length - 1) { state.night.storyPage++; saveState(); renderNightStory(); playPop(); }
+    });
+    document.getElementById('night-light-toggle-btn')?.addEventListener('click', () => {
+      state.night.nightLightOn = !state.night.nightLightOn;
+      saveState();
+      playPop();
+      renderNightStory();
+    });
+    document.getElementById('night-story-play-btn')?.addEventListener('click', () => {
+      const pg = NIGHT_STORY_PAGES[state.night.storyPage || 0];
+      playInstruction(pg.key, pg.title + '. ' + pg.text.replace(/[֑-ׇ]/g, ''));
+    });
+    document.getElementById('night-story-rec-btn')?.addEventListener('click', toggleNightStoryRecord);
+    document.getElementById('night-treasure-close-btn')?.addEventListener('click', () => {
+      document.getElementById('night-treasure-modal').classList.add('hidden');
+      playPop();
+    });
+    document.getElementById('night-parent-lock-btn')?.addEventListener('click', openNightParentModal);
+    document.getElementById('night-parent-close-btn')?.addEventListener('click', () => {
+      document.getElementById('night-parent-modal').classList.add('hidden');
+    });
+    // Long-press on header title also opens parent modal
+    let nightPressTimer = null;
+    const nightTitleEl = document.getElementById('night-header-title');
+    if (nightTitleEl) {
+      const startPress = () => { nightPressTimer = setTimeout(openNightParentModal, 700); };
+      const cancelPress = () => { if (nightPressTimer) { clearTimeout(nightPressTimer); nightPressTimer = null; } };
+      nightTitleEl.addEventListener('pointerdown', startPress);
+      nightTitleEl.addEventListener('pointerup', cancelPress);
+      nightTitleEl.addEventListener('pointerleave', cancelPress);
+      nightTitleEl.addEventListener('pointercancel', cancelPress);
+    }
+    document.getElementById('night-save-rewards-btn')?.addEventListener('click', () => {
+      const inputs = document.querySelectorAll('#night-rewards-editor input[data-reward-idx]');
+      inputs.forEach(inp => {
+        const idx = parseInt(inp.dataset.rewardIdx, 10);
+        if (!isNaN(idx) && inp.value.trim()) state.night.rewards[idx] = inp.value.trim();
+      });
+      saveState();
+      playPop();
+      renderNightParentModal();
+    });
+    document.getElementById('night-size-14-btn')?.addEventListener('click', () => {
+      state.night.gridSize = 14; saveState(); renderNightParentModal(); renderNightMap();
+    });
+    document.getElementById('night-size-30-btn')?.addEventListener('click', () => {
+      state.night.gridSize = 30; saveState(); renderNightParentModal(); renderNightMap();
+    });
+    document.getElementById('night-add-past-day-btn')?.addEventListener('click', () => {
+      const d = new Date();
+      let candidate = getNightTodayKey();
+      for (let i = 0; i < 60; i++) {
+        d.setDate(d.getDate() - 1);
+        const k = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+        if (!state.night.days[k]) { candidate = k; break; }
+      }
+      state.night.days[candidate] = { status: 'dry', sticker: '⭐', ts: Date.now() };
+      saveState();
+      renderNightParentModal();
+      renderNightMap();
+    });
+    let nightResetArmed = false;
+    document.getElementById('night-reset-all-btn')?.addEventListener('click', (e) => {
+      const btn = e.currentTarget;
+      if (!nightResetArmed) {
+        nightResetArmed = true;
+        btn.textContent = 'לַחֲצִי שׁוּב לְאִפּוּס סוֹפִי של הַלַּיְלָה';
+        setTimeout(() => {
+          nightResetArmed = false;
+          btn.textContent = 'אִפּוּס נְתוּנֵי הַלַּיְלָה בִּלְבַד';
+        }, 4000);
+        return;
+      }
+      nightResetArmed = false;
+      btn.textContent = 'אִפּוּס נְתוּנֵי הַלַּיְלָה בִּלְבַד';
+      state.night.days = {};
+      state.night.unlockedTreasures = 0;
+      state.night.checklist = { date: getNightTodayKey(), water: false, pee: false, pjs: false };
+      saveState();
+      renderNightParentModal();
+      renderNightMap();
+    });
+
+
+    // ==================== ENGLISH MODULE (WORDS & SENTENCES) ====================
+    const ENG_CATEGORIES = [
+      { id: 'all', label: 'הַכֹּל ✨' },
+      { id: 'animals', label: 'חַיּוֹת 🐾' },
+      { id: 'food', label: 'אֹכֶל 🍓' },
+      { id: 'colors', label: 'צְבָעִים 🎨' },
+      { id: 'world', label: 'בַּיִת וְעוֹלָם 🏠' },
+    ];
+
+    const ENG_WORDS = [
+      { en: 'Dog', he: 'כֶּלֶב', ph: 'דּוֹג', emoji: '🐶', cat: 'animals' },
+      { en: 'Cat', he: 'חָתוּל', ph: 'קֶט', emoji: '🐱', cat: 'animals' },
+      { en: 'Bird', he: 'צִפּוֹר', ph: 'בֵּרְד', emoji: '🐦', cat: 'animals' },
+      { en: 'Fish', he: 'דָּג', ph: 'פִישׁ', emoji: '🐟', cat: 'animals' },
+      { en: 'Rabbit', he: 'אַרְנָב', ph: 'רֶבִּיט', emoji: '🐰', cat: 'animals' },
+      { en: 'Butterfly', he: 'פַּרְפַּר', ph: 'בָּטֶרְפְלַי', emoji: '🦋', cat: 'animals' },
+
+      { en: 'Apple', he: 'תַּפּוּחַ', ph: 'אֶפֶּל', emoji: '🍎', cat: 'food' },
+      { en: 'Banana', he: 'בַּנָּנָה', ph: 'בַּנָאנָה', emoji: '🍌', cat: 'food' },
+      { en: 'Strawberry', he: 'תּוּת', ph: 'סְטְרוֹבֶּרִי', emoji: '🍓', cat: 'food' },
+      { en: 'Water', he: 'מַיִם', ph: 'ווֹטֶר', emoji: '💧', cat: 'food' },
+      { en: 'Cake', he: 'עוּגָה', ph: 'קֵייק', emoji: '🎂', cat: 'food' },
+      { en: 'Milk', he: 'חָלָב', ph: 'מִילְק', emoji: '🥛', cat: 'food' },
+
+      { en: 'Red', he: 'אָדֹם', ph: 'רֶד', emoji: '🔴', cat: 'colors' },
+      { en: 'Blue', he: 'כָּחֹל', ph: 'בְּלוּ', emoji: '🔵', cat: 'colors' },
+      { en: 'Yellow', he: 'צָהֹב', ph: 'יֶלוֹ', emoji: '🟡', cat: 'colors' },
+      { en: 'Green', he: 'יָרֹק', ph: 'גְּרִין', emoji: '🟢', cat: 'colors' },
+      { en: 'Pink', he: 'וָרֹד', ph: 'פִּינְק', emoji: '🩷', cat: 'colors' },
+      { en: 'Purple', he: 'סָגֹל', ph: 'פֶּרְפֶּל', emoji: '🟣', cat: 'colors' },
+
+      { en: 'Mom', he: 'אִמָּא', ph: 'מָאם', emoji: '👩', cat: 'world' },
+      { en: 'Dad', he: 'אַבָּא', ph: 'דֶּד', emoji: '👨', cat: 'world' },
+      { en: 'House', he: 'בַּיִת', ph: 'הָאוּס', emoji: '🏠', cat: 'world' },
+      { en: 'Sun', he: 'שֶׁמֶשׁ', ph: 'סָאן', emoji: '☀️', cat: 'world' },
+      { en: 'Moon', he: 'יָרֵחַ', ph: 'מוּן', emoji: '🌙', cat: 'world' },
+      { en: 'Star', he: 'כּוֹכָב', ph: 'סְטָאר', emoji: '⭐', cat: 'world' },
+      { en: 'Flower', he: 'פֶּרַח', ph: 'פְלָאוּאֶר', emoji: '🌸', cat: 'world' },
+      { en: 'Heart', he: 'לֵב', ph: 'הָארְט', emoji: '💖', cat: 'world' },
+      { en: 'Ball', he: 'כַּדּוּר', ph: 'בּוֹל', emoji: '⚽', cat: 'world' },
+      { en: 'Book', he: 'סֵפֶר', ph: 'בּוּק', emoji: '📖', cat: 'world' },
+    ];
+
+    const ENG_SENTENCES = [
+      { en: 'I love you', words: ['I', 'love', 'you'], he: 'אֲנִי אוֹהֶבֶת אוֹתְךָ / אוֹתָךְ', ph: 'אַיי לָאב יוּ', emoji: '💖' },
+      { en: 'Good morning', words: ['Good', 'morning'], he: 'בֹּקֶר טוֹב!', ph: 'גּוּד מוֹרְנִינְג', emoji: '☀️' },
+      { en: 'Good night', words: ['Good', 'night'], he: 'לַיְלָה טוֹב!', ph: 'גּוּד נַיְט', emoji: '🌙' },
+      { en: 'Thank you', words: ['Thank', 'you'], he: 'תּוֹדָה רַבָּה!', ph: 'תֵ׳נְק יוּ', emoji: '🙏' },
+      { en: 'I am happy', words: ['I', 'am', 'happy'], he: 'אֲנִי שְׂמֵחָה', ph: 'אַיי אֶם הֶפִּי', emoji: '😄' },
+      { en: 'I want water', words: ['I', 'want', 'water'], he: 'אֲנִי רוֹצָה מַיִם', ph: 'אַיי ווֹנְט ווֹטֶר', emoji: '💧' },
+      { en: 'I like apples', words: ['I', 'like', 'apples'], he: 'אֲנִי אוֹהֶבֶת תַּפּוּחִים', ph: 'אַיי לַיְק אֶפֶּלְז', emoji: '🍎' },
+      { en: 'This is my dog', words: ['This', 'is', 'my', 'dog'], he: 'זֶה הַכֶּלֶב שֶׁלִּי', ph: 'דִ׳יס אִיז מַי דּוֹג', emoji: '🐶' },
+      { en: 'I see a cat', words: ['I', 'see', 'a', 'cat'], he: 'אֲנִי רוֹאָה חָתוּל', ph: 'אַיי סִי אֶ קֶט', emoji: '🐱' },
+      { en: 'Look at the moon', words: ['Look', 'at', 'the', 'moon'], he: 'תִּרְאִי אֶת הַיָּרֵחַ', ph: 'לוּק אֶט דֶ׳ה מוּן', emoji: '🌙' },
+      { en: 'Let us play', words: ['Let', 'us', 'play'], he: 'בּוֹאִי נְשַׂחֵק!', ph: 'לֶט אַס פְּלֵיי', emoji: '🧸' },
+      { en: 'I am a big girl', words: ['I', 'am', 'a', 'big', 'girl'], he: 'אֲנִי יַלְדָּה גְּדוֹלָה', ph: 'אַיי אֶם אֶ בִּיג גֵּרְל', emoji: '🌟' },
+    ];
+
+    let engState = {
+      tab: 'learn',
+      cat: 'all',
+      showPhonetic: true,
+      quizTarget: null,
+      quizAnswered: false,
+      sentSub: 'build',
+      sentIndex: 0,
+      sentPicked: [],
+      sentBank: [],
+      sentSolved: false,
+    };
+
+    let cachedEnVoice = null;
+    function loadEnglishVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const enVoices = voices.filter(v => (v.lang || '').toLowerCase().startsWith('en'));
+      if (!enVoices.length) return null;
+      const preferred = enVoices.find(v => /samantha|aria|jenny|zira|karen|google us english|natural/i.test(v.name || ''))
+        || enVoices.find(v => (v.lang || '').toLowerCase() === 'en-us')
+        || enVoices[0];
+      cachedEnVoice = preferred;
+      return preferred;
+    }
+
+    function speakEnglish(text, rate = 0.80) {
+      if (!state.soundOn || !text) return;
+      if (!('speechSynthesis' in window)) {
+        showToast('להשמעת אנגלית, פתחי בכרום או ספארי', '🔇');
+        return;
+      }
+      try {
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+        window.speechSynthesis.cancel();
+        const v = loadEnglishVoice();
+        setTimeout(() => {
+          try {
+            const utter = new SpeechSynthesisUtterance(text);
+            activeUtterance = utter;
+            utter.lang = v ? v.lang : 'en-US';
+            if (v) utter.voice = v;
+            utter.rate = rate;
+            utter.pitch = 1.06;
+            utter.volume = 1;
+            utter.onend = () => { if (activeUtterance === utter) activeUtterance = null; };
+            utter.onerror = () => { if (activeUtterance === utter) activeUtterance = null; };
+            window.speechSynthesis.speak(utter);
+          } catch (e) {}
+        }, 50);
+      } catch (e) {}
+    }
+
+    function shuffleArr(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function renderEnglishModule() {
+      const hintBtn = document.getElementById('eng-hint-toggle');
+      if (hintBtn) {
+        hintBtn.textContent = engState.showPhonetic ? '👁️ הַגָּיָה בְּעִבְרִית: פָּעוּל' : '🙈 הַגָּיָה בְּעִבְרִית: מֻסְתָּר';
+      }
+      switchEnglishTab(engState.tab);
+    }
+
+    function switchEnglishTab(tab) {
+      engState.tab = tab;
+      ['learn', 'quiz', 'sentences'].forEach(t => {
+        const panel = document.getElementById(`eng-panel-${t}`);
+        const btn = document.getElementById(`eng-tab-${t}`);
+        if (panel) panel.classList.toggle('hidden', t !== tab);
+        if (btn) {
+          if (t === tab) {
+            btn.className = 'tactile-btn py-2.5 px-2 rounded-2xl font-display font-bold text-xs sm:text-base transition-all bg-[#1D78B8] text-white border-b-4 border-[#135584]';
+          } else {
+            btn.className = 'tactile-btn py-2.5 px-2 rounded-2xl font-display font-bold text-xs sm:text-base transition-all bg-[#F2F6FA] text-[#3B2E45] border-b-4 border-[#DCE6F0]';
+          }
+        }
+      });
+      if (tab === 'learn') renderEnglishLearn();
+      if (tab === 'quiz') nextEnglishQuiz();
+      if (tab === 'sentences') renderEnglishSentences();
+    }
+
+    function renderEnglishLearn() {
+      const catEl = document.getElementById('eng-categories');
+      const gridEl = document.getElementById('eng-cards-grid');
+      if (!catEl || !gridEl) return;
+
+      catEl.innerHTML = ENG_CATEGORIES.map(c => {
+        const active = engState.cat === c.id;
+        return `<button data-eng-cat="${c.id}" class="tactile-btn px-3.5 py-2 rounded-2xl font-bold text-xs sm:text-sm transition-all ${active ? 'bg-[#1D78B8] text-white border-b-4 border-[#135584]' : 'bg-[#F3F8FC] text-[#3B2E45] border-b-4 border-[#DCEBF7]'}">${c.label}</button>`;
+      }).join('');
+
+      catEl.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          playPop();
+          engState.cat = btn.dataset.engCat;
+          renderEnglishLearn();
+        });
+      });
+
+      const list = engState.cat === 'all' ? ENG_WORDS : ENG_WORDS.filter(w => w.cat === engState.cat);
+      gridEl.innerHTML = list.map(w => `
+        <button data-eng-word="${w.en}" class="card-3d tactile-btn bg-white rounded-[1.6rem] p-3.5 border-4 border-[#E3F2FD] flex flex-col items-center gap-1.5 text-center hover:border-[#7CC4FA]">
+          <div class="text-4xl sm:text-5xl">${w.emoji}</div>
+          <div dir="ltr" class="font-display font-bold text-xl sm:text-2xl text-[#1D78B8] tracking-wide">${w.en}</div>
+          ${engState.showPhonetic ? `<div class="text-xs font-bold text-[#6B57C9] bg-[#F4F0FF] px-2.5 py-0.5 rounded-full">${w.ph}</div>` : ''}
+          <div class="text-xs sm:text-sm font-bold text-[#5B4D6E]">${w.he}</div>
+          <div class="text-[11px] font-bold text-[#1D998D] mt-0.5">🔊 לַחֲצִי לִשְׁמֹעַ</div>
+        </button>
+      `).join('');
+
+      gridEl.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          playPop();
+          speakEnglish(btn.dataset.engWord, 0.78);
+        });
+      });
+    }
+
+    function nextEnglishQuiz() {
+      const target = ENG_WORDS[Math.floor(Math.random() * ENG_WORDS.length)];
+      const others = shuffleArr(ENG_WORDS.filter(w => w.en !== target.en)).slice(0, 2);
+      const options = shuffleArr([target, ...others]);
+      engState.quizTarget = target;
+      engState.quizAnswered = false;
+
+      const wordEl = document.getElementById('eng-quiz-word');
+      const hintEl = document.getElementById('eng-quiz-hint');
+      const fbEl = document.getElementById('eng-quiz-feedback');
+      const optEl = document.getElementById('eng-quiz-options');
+      if (!wordEl || !optEl) return;
+
+      wordEl.textContent = target.en;
+      hintEl.textContent = engState.showPhonetic ? `הַגָּיָה: ${target.ph}` : '';
+      hintEl.classList.toggle('hidden', !engState.showPhonetic);
+      fbEl.textContent = '';
+
+      optEl.innerHTML = options.map(o => `
+        <button data-quiz-choice="${o.en}" class="card-3d tactile-btn bg-[#FFFDF9] rounded-[1.6rem] p-4 sm:p-5 border-4 border-[#E8EDF5] flex flex-col items-center gap-2 hover:border-[#7CC4FA]">
+          <span class="text-5xl sm:text-6xl">${o.emoji}</span>
+          <span class="text-xs sm:text-sm font-bold text-[#5B4D6E]">${o.he}</span>
+        </button>
+      `).join('');
+
+      optEl.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (engState.quizAnswered) return;
+          const choice = btn.dataset.quizChoice;
+          if (choice === target.en) {
+            engState.quizAnswered = true;
+            btn.classList.remove('border-[#E8EDF5]');
+            btn.classList.add('border-[#1D998D]', 'bg-[#E8FBF8]');
+            playSuccess();
+            recordAttempt('english_words', target.en, true);
+            fbEl.textContent = `כָּל הַכָּבוֹד! ${target.en} = ${target.he} ⭐`;
+            showToast(`מְעוּלֶּה! ${target.en}`, '🌟');
+            speakEnglish(target.en, 0.80);
+          } else {
+            btn.classList.add('border-[#FF8FA3]', 'bg-[#FFF0F3]');
+            playGentleOops();
+            recordAttempt('english_words', target.en, false);
+            fbEl.textContent = 'נְנַסֶּה שׁוּב! לַחֲצִי עַל הָרַמְקוֹל 🔊';
+            speakEnglish(target.en, 0.72);
+            setTimeout(() => btn.classList.remove('border-[#FF8FA3]', 'bg-[#FFF0F3]'), 550);
+          }
+        });
+      });
+
+      setTimeout(() => speakEnglish(target.en, 0.78), 180);
+    }
+
+    function renderEnglishSentences() {
+      const bBox = document.getElementById('eng-sent-builder-box');
+      const lBox = document.getElementById('eng-sent-list-box');
+      const bBtn = document.getElementById('eng-sent-sub-build');
+      const lBtn = document.getElementById('eng-sent-sub-list');
+      if (!bBox || !lBox) return;
+
+      const isBuild = engState.sentSub === 'build';
+      bBox.classList.toggle('hidden', !isBuild);
+      lBox.classList.toggle('hidden', isBuild);
+      bBtn.className = isBuild
+        ? 'tactile-btn px-4 py-2 rounded-2xl font-display font-bold text-sm sm:text-base bg-[#6B57C9] text-white border-b-4 border-[#4A3A9C]'
+        : 'tactile-btn px-4 py-2 rounded-2xl font-display font-bold text-sm sm:text-base bg-white text-[#3B2E45] border-b-4 border-[#DDD6E6]';
+      lBtn.className = !isBuild
+        ? 'tactile-btn px-4 py-2 rounded-2xl font-display font-bold text-sm sm:text-base bg-[#6B57C9] text-white border-b-4 border-[#4A3A9C]'
+        : 'tactile-btn px-4 py-2 rounded-2xl font-display font-bold text-sm sm:text-base bg-white text-[#3B2E45] border-b-4 border-[#DDD6E6]';
+
+      if (isBuild) {
+        loadSentenceRound(engState.sentIndex);
+      } else {
+        lBox.innerHTML = ENG_SENTENCES.map(s => `
+          <button data-speak-sent="${s.en}" class="card-3d tactile-btn bg-white rounded-[1.6rem] p-4 border-4 border-[#EAE3FF] text-right flex items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div dir="ltr" class="font-display font-bold text-lg sm:text-xl text-[#1D78B8] text-right">${s.en}</div>
+              ${engState.showPhonetic ? `<div class="text-xs font-bold text-[#6B57C9]">${s.ph}</div>` : ''}
+              <div class="text-sm font-bold text-[#5B4D6E]">${s.he}</div>
+            </div>
+            <div class="flex flex-col items-center shrink-0 gap-1">
+              <span class="text-3xl">${s.emoji}</span>
+              <span class="text-[11px] font-bold text-[#1D998D]">🔊</span>
+            </div>
+          </button>
+        `).join('');
+        lBox.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            playPop();
+            speakEnglish(btn.dataset.speakSent, 0.80);
+          });
+        });
+      }
+    }
+
+    function loadSentenceRound(idx) {
+      const s = ENG_SENTENCES[idx % ENG_SENTENCES.length];
+      engState.sentIndex = idx % ENG_SENTENCES.length;
+      engState.sentPicked = [];
+      engState.sentSolved = false;
+      engState.sentBank = s.words.map((w, i) => ({ id: i, text: w, used: false }));
+      engState.sentBank = shuffleArr(engState.sentBank);
+      // Avoid already-ordered bank when possible
+      if (s.words.length > 1 && engState.sentBank.map(x => x.text).join(' ') === s.words.join(' ')) {
+        engState.sentBank.reverse();
+      }
+      renderSentenceBuilderUI();
+    }
+
+    function renderSentenceBuilderUI() {
+      const s = ENG_SENTENCES[engState.sentIndex];
+      document.getElementById('eng-sent-emoji').textContent = s.emoji;
+      document.getElementById('eng-sent-he').textContent = s.he;
+      const phEl = document.getElementById('eng-sent-phonetic');
+      phEl.textContent = engState.showPhonetic ? `הַגָּיָה: ${s.ph}` : '';
+      phEl.classList.toggle('hidden', !engState.showPhonetic);
+
+      const slotsEl = document.getElementById('eng-sent-slots');
+      const bankEl = document.getElementById('eng-sent-bank');
+      const fbEl = document.getElementById('eng-sent-feedback');
+
+      slotsEl.innerHTML = s.words.map((_, i) => {
+        const picked = engState.sentPicked[i];
+        if (picked) {
+          return `<button data-unpick="${i}" class="tactile-btn px-4 py-2.5 rounded-2xl bg-[#1D78B8] text-white font-display font-bold text-lg sm:text-xl border-b-4 border-[#135584]">${picked.text}</button>`;
+        }
+        return `<div class="px-5 py-2.5 rounded-2xl border-2 border-dashed border-[#A8D8FA] bg-white/80 text-[#A0C4DF] font-bold text-lg min-w-[64px]">___</div>`;
+      }).join('');
+
+      bankEl.innerHTML = engState.sentBank.map(item => `
+        <button data-pick-id="${item.id}" ${item.used ? 'disabled' : ''} class="tactile-btn px-4 py-2.5 rounded-2xl font-display font-bold text-lg sm:text-xl border-b-4 ${item.used ? 'bg-[#EEEAF5] text-[#B8B0C8] border-[#DFD8EC] opacity-50' : 'bg-white text-[#5D46C4] border-[#C9B8F7] hover:bg-[#F5F1FF]'}">${item.text}</button>
+      `).join('');
+
+      slotsEl.querySelectorAll('[data-unpick]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (engState.sentSolved) return;
+          const idx = Number(btn.dataset.unpick);
+          const removed = engState.sentPicked.splice(idx, 1)[0];
+          const bItem = engState.sentBank.find(x => x.id === removed.id);
+          if (bItem) bItem.used = false;
+          playPop();
+          renderSentenceBuilderUI();
+        });
+      });
+
+      bankEl.querySelectorAll('[data-pick-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (engState.sentSolved) return;
+          const id = Number(btn.dataset.pickId);
+          const item = engState.sentBank.find(x => x.id === id);
+          if (!item || item.used) return;
+          item.used = true;
+          engState.sentPicked.push(item);
+          playPop();
+          speakEnglish(item.text, 0.85);
+          renderSentenceBuilderUI();
+
+          if (engState.sentPicked.length === s.words.length) {
+            const built = engState.sentPicked.map(x => x.text).join(' ');
+            if (built === s.words.join(' ')) {
+              engState.sentSolved = true;
+              playSuccess();
+              recordAttempt('english_sentences', s.en, true);
+              fbEl.textContent = `כָּל הַכָּבוֹד! "${s.en}" ⭐`;
+              showToast('הִרְכַּבְתְּ מִשְׁפָּט בְּאַנְגְּלִית!', '🎉');
+              setTimeout(() => speakEnglish(s.en, 0.80), 450);
+            } else {
+              playGentleOops();
+              recordAttempt('english_sentences', s.en, false);
+              fbEl.textContent = 'קָרוֹב מְאֹד! נְסַדֵּר אֶת הַמִּלִּים מֵחָדָשׁ 💪';
+              setTimeout(() => {
+                engState.sentPicked = [];
+                engState.sentBank.forEach(x => x.used = false);
+                fbEl.textContent = '';
+                renderSentenceBuilderUI();
+              }, 1100);
+            }
+          }
+        });
+      });
+    }
+
+    // English Event Listeners
+    document.querySelectorAll('[data-eng-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playPop();
+        switchEnglishTab(btn.dataset.engTab);
+      });
+    });
+    document.getElementById('eng-hint-toggle')?.addEventListener('click', () => {
+      playPop();
+      engState.showPhonetic = !engState.showPhonetic;
+      renderEnglishModule();
+    });
+    document.getElementById('eng-quiz-speak-btn')?.addEventListener('click', () => {
+      if (engState.quizTarget) speakEnglish(engState.quizTarget.en, 0.76);
+    });
+    document.getElementById('eng-quiz-next-btn')?.addEventListener('click', () => {
+      playPop();
+      nextEnglishQuiz();
+    });
+    document.getElementById('eng-sent-sub-build')?.addEventListener('click', () => {
+      playPop();
+      engState.sentSub = 'build';
+      renderEnglishSentences();
+    });
+    document.getElementById('eng-sent-sub-list')?.addEventListener('click', () => {
+      playPop();
+      engState.sentSub = 'list';
+      renderEnglishSentences();
+    });
+    document.getElementById('eng-sent-speak-btn')?.addEventListener('click', () => {
+      speakEnglish(ENG_SENTENCES[engState.sentIndex].en, 0.78);
+    });
+    document.getElementById('eng-sent-clear-btn')?.addEventListener('click', () => {
+      if (engState.sentSolved) return;
+      playPop();
+      engState.sentPicked = [];
+      engState.sentBank.forEach(x => x.used = false);
+      document.getElementById('eng-sent-feedback').textContent = '';
+      renderSentenceBuilderUI();
+    });
+    document.getElementById('eng-sent-next-btn')?.addEventListener('click', () => {
+      playPop();
+      document.getElementById('eng-sent-feedback').textContent = '';
+      loadSentenceRound(engState.sentIndex + 1);
+    });
 
     // Init
     updateHeader();
